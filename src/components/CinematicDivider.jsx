@@ -125,7 +125,7 @@ export default function CinematicDivider() {
       height: '60vh',
       minHeight: '400px',
       overflow: 'hidden',
-      background: 'linear-gradient(to bottom, #ffffff 0%, var(--color-primary-light) 50%, #ffffff 100%)',
+      background: 'linear-gradient(to bottom, #050a15 0%, rgba(0, 230, 118, 0.04) 50%, #050a15 100%)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -145,7 +145,7 @@ export default function CinematicDivider() {
             <pointLight position={[-5, -3, 3]} intensity={1.0} color="#00864e" />
             <MorphingBlob />
             <OrbitingParticles />
-            <fog attach="fog" args={['#ffffff', 4, 12]} />
+            <fog attach="fog" args={['#050a15', 4, 12]} />
           </Suspense>
         </Canvas>
       </div>
@@ -157,8 +157,8 @@ export default function CinematicDivider() {
         width: '100%', height: '100%',
         zIndex: 2,
         background: `
-          linear-gradient(to bottom, #ffffff, transparent 20%, transparent 80%, #ffffff),
-          radial-gradient(ellipse at center, transparent 30%, #ffffff 90%)
+          linear-gradient(to bottom, #050a15, transparent 20%, transparent 80%, #050a15),
+          radial-gradient(ellipse at center, transparent 30%, #050a15 90%)
         `,
         pointerEvents: 'none',
       }} />

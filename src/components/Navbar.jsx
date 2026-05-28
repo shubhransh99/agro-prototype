@@ -8,14 +8,14 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 80);
+      setScrolled(window.scrollY > 50);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navTextColor = scrolled ? 'var(--color-text)' : 'rgba(255, 255, 255, 0.8)';
-  const navHoverColor = scrolled ? 'var(--color-primary)' : '#00e676';
+  const navTextColor = 'rgba(255, 255, 255, 0.85)';
+  const navHoverColor = 'var(--color-primary)';
 
   return (
     <>
@@ -31,45 +31,51 @@ export default function Navbar() {
         <div style={{
           maxWidth: '1280px',
           margin: '0 auto',
-          padding: '1rem 1.5rem',
+          padding: scrolled ? '0.85rem 1.5rem' : '1.25rem 1.5rem',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
+          transition: 'padding 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
         }}>
           {/* Logo */}
           <motion.div
             whileHover={{ scale: 1.02 }}
             style={{
-              fontSize: '1.5rem',
+              fontSize: '1.4rem',
               fontWeight: 900,
               fontFamily: 'var(--font-display)',
-              letterSpacing: '-0.02em',
+              letterSpacing: '0.15em',
             }}
           >
-            <span className={scrolled ? 'gradient-text' : 'gradient-text-hero'}>WILLOWWOOD</span>
+            <span className="gradient-text-hero">WILLOWOOD</span>
           </motion.div>
 
           {/* Desktop links */}
           <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
-            <div className="nav-links" style={{ display: 'flex', gap: '2rem' }}>
+            <div className="nav-links" style={{ display: 'flex', gap: '2.25rem' }}>
               {['About Us', 'Products', 'R&D', 'Investors'].map((link) => (
                 <a
                   key={link}
-                  href="#"
+                  href={`#${link.toLowerCase().replace(' ', '')}`}
                   style={{
                     color: navTextColor,
                     textDecoration: 'none',
                     fontSize: '0.9rem',
-                    fontWeight: 500,
+                    fontWeight: 600,
+                    letterSpacing: '0.05em',
                     position: 'relative',
-                    padding: '0.25rem 0',
+                    padding: '0.5rem 0',
                     transition: 'color 0.3s',
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.color = navHoverColor;
+                    const underline = e.currentTarget.querySelector('.nav-underline');
+                    if (underline) underline.style.transform = 'translateX(-50%) scaleX(1)';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.color = navTextColor;
+                    const underline = e.currentTarget.querySelector('.nav-underline');
+                    if (underline) underline.style.transform = 'translateX(-50%) scaleX(0)';
                   }}
                 >
                   {link}
@@ -80,9 +86,9 @@ export default function Navbar() {
                     transform: 'translateX(-50%) scaleX(0)',
                     width: '100%',
                     height: '2px',
-                    background: navHoverColor,
+                    background: 'var(--color-primary)',
                     borderRadius: '1px',
-                    transition: 'transform 0.3s ease',
+                    transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                     transformOrigin: 'center',
                   }}
                     className="nav-underline"
@@ -90,74 +96,113 @@ export default function Navbar() {
                 </a>
               ))}
             </div>
+            
             <button
               className="btn-primary navbar-btn"
+              data-cursor="partner"
               style={{
-                padding: '0.6rem 1.5rem',
-                fontSize: '0.9rem',
+                padding: '0.65rem 1.5rem',
+                fontSize: '0.85rem',
+                borderRadius: '10px',
               }}
             >
               Partner With Us
             </button>
+
             <div
               className="mobile-menu-icon"
               onClick={() => setIsOpen(!isOpen)}
               style={{
                 cursor: 'pointer',
-                color: navTextColor,
+                color: '#ffffff',
                 transition: 'color 0.3s',
+                zIndex: 101,
               }}
             >
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
+              {isOpen ? <X size={26} /> : <Menu size={26} />}
             </div>
           </div>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: '100vh' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
             style={{
               position: 'fixed',
-              top: '70px', left: 0,
+              top: 0, left: 0,
               width: '100%',
-              background: 'rgba(5, 10, 21, 0.95)',
+              background: 'rgba(5, 10, 21, 0.98)',
               backdropFilter: 'blur(20px)',
               WebkitBackdropFilter: 'blur(20px)',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
-              padding: '2rem',
+              padding: '6rem 2rem 2rem',
               zIndex: 99,
               display: 'flex',
               flexDirection: 'column',
-              gap: '1.5rem',
+              justifyContent: 'center',
               alignItems: 'center',
+              gap: '2rem',
+              overflow: 'hidden'
             }}
           >
+            {/* Glowing background brand trace in mobile menu */}
+            <div style={{
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+              fontSize: '12vw',
+              fontWeight: 900,
+              color: 'rgba(255, 255, 255, 0.015)',
+              fontFamily: 'var(--font-display)',
+              letterSpacing: '0.2em',
+              userSelect: 'none',
+              pointerEvents: 'none'
+            }}>
+              WILLOWOOD
+            </div>
+
             {['About Us', 'Products', 'R&D', 'Investors'].map((link, idx) => (
               <motion.a
                 key={link}
-                href="#"
-                initial={{ opacity: 0, y: -10 }}
+                href={`#${link.toLowerCase().replace(' ', '')}`}
+                onClick={() => setIsOpen(false)}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.05 }}
+                exit={{ opacity: 0, y: 20 }}
+                transition={{ delay: idx * 0.08, duration: 0.4 }}
                 style={{
-                  color: 'rgba(255, 255, 255, 0.7)',
+                  color: 'rgba(255, 255, 255, 0.75)',
                   textDecoration: 'none',
-                  fontSize: '1.1rem',
-                  fontWeight: 600,
+                  fontSize: '1.75rem',
+                  fontWeight: 800,
+                  fontFamily: 'var(--font-display)',
+                  letterSpacing: '0.05em',
                   transition: 'color 0.3s',
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.color = '#00e676'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255, 255, 255, 0.7)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255, 255, 255, 0.75)'; }}
               >
                 {link}
               </motion.a>
             ))}
+            
+            <motion.button
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ delay: 0.4 }}
+              onClick={() => setIsOpen(false)}
+              className="btn-primary"
+              style={{ padding: '1rem 2.5rem', marginTop: '2rem' }}
+            >
+              Partner With Us
+            </motion.button>
           </motion.div>
         )}
       </AnimatePresence>

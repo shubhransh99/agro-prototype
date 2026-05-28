@@ -9,7 +9,7 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer style={{ background: 'var(--color-text)', color: '#fff', padding: '4rem 2rem 2rem' }}>
+    <footer style={{ background: '#020617', borderTop: '1px solid rgba(255, 255, 255, 0.05)', color: '#fff', padding: '4rem 2rem 2rem' }}>
       <div className="container">
         
         {/* Top Row */}

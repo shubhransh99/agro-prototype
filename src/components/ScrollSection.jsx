@@ -74,7 +74,7 @@ function FloatingGeometry() {
         />
       </mesh>
 
-      <fog attach="fog" args={['#f8fafc', 5, 20]} />
+      <fog attach="fog" args={['#030712', 5, 20]} />
     </>
   );
 }
@@ -132,7 +132,7 @@ export default function ScrollSection() {
   return (
     <section style={{
       padding: '7rem 2rem',
-      background: 'linear-gradient(180deg, #ffffff 0%, var(--color-surface) 100%)',
+      background: 'linear-gradient(180deg, #050a15 0%, #030712 100%)',
       position: 'relative',
       overflow: 'hidden',
     }}>
@@ -218,24 +218,25 @@ export default function ScrollSection() {
                 delay: idx * 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
+              data-cursor="view"
               style={{
-                background: '#ffffff',
-                border: '1px solid var(--color-border)',
+                background: 'rgba(255, 255, 255, 0.02)',
+                border: '1px solid rgba(255, 255, 255, 0.04)',
                 borderRadius: '16px',
                 padding: '2.5rem 2rem',
-                boxShadow: '0 4px 20px -2px rgba(0, 0, 0, 0.03)',
                 transition: 'border-color 0.3s ease, background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease',
-                cursor: 'default',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = `${feat.color}50`;
+                e.currentTarget.style.borderColor = `${feat.color}60`;
                 e.currentTarget.style.transform = 'translateY(-4px)';
-                e.currentTarget.style.boxShadow = `0 12px 24px -6px ${feat.color}15`;
+                e.currentTarget.style.boxShadow = `0 12px 30px -5px ${feat.color}25`;
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.04)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--color-border)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.04)';
                 e.currentTarget.style.transform = 'translateY(0px)';
-                e.currentTarget.style.boxShadow = '0 4px 20px -2px rgba(0, 0, 0, 0.03)';
+                e.currentTarget.style.boxShadow = 'none';
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)';
               }}
             >
               <div style={{

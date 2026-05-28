@@ -291,35 +291,74 @@ function FloatingRing({ position, color = '#00e676', size = 2, speed = 0.3 }) {
    MAIN SCENE — Compose everything together
    ================================================================ */
 
-export default function Scene() {
+export default function Scene({ scrollProgress }) {
   const cameraGroupRef = useRef();
 
   useFrame((state) => {
-    // Subtle camera parallax based on mouse
+    // Scroll-tied camera flight path
+    const scrollVal = scrollProgress ? scrollProgress.get() : 0;
+    
+    let targetX = 0;
+    let targetY = 0;
+    let targetZ = 6;
+    
+    // Mouse parallax offsets
+    const mouseX = state.pointer.x * 1.5;
+    const mouseY = state.pointer.y * 1.0;
+
+    if (scrollVal < 0.2) {
+      // Stage 1: Hero - centered
+      targetX = mouseX;
+      targetY = mouseY;
+      targetZ = 6;
+    } else if (scrollVal < 0.45) {
+      // Stage 2: Stats / About - pan left to look at DNA Helix
+      targetX = -3.5 + mouseX;
+      targetY = 0.5 + mouseY;
+      targetZ = 5.5;
+    } else if (scrollVal < 0.75) {
+      // Stage 3: Products / R&D - pan right to look at floating Molecule
+      targetX = 4.0 + mouseX;
+      targetY = -0.5 + mouseY;
+      targetZ = 6.0;
+    } else {
+      // Stage 4: Sustainability / Footer - fly up and look down
+      targetX = mouseX;
+      targetY = -3.0 + mouseY;
+      targetZ = 9.0;
+    }
+
+    // Smoothly interpolate position
+    state.camera.position.x += (targetX - state.camera.position.x) * 0.04;
+    state.camera.position.y += (targetY - state.camera.position.y) * 0.04;
+    state.camera.position.z += (targetZ - state.camera.position.z) * 0.04;
+
+    // Camera lookAt
+    const lookTarget = new THREE.Vector3(targetX * 0.15, targetY * 0.15, 0);
+    state.camera.lookAt(lookTarget);
+
+    // Minor rotation in camera group for extra depth
     if (cameraGroupRef.current) {
-      const targetX = state.pointer.x * 0.5;
-      const targetY = state.pointer.y * 0.3;
-      cameraGroupRef.current.rotation.y += (targetX * 0.1 - cameraGroupRef.current.rotation.y) * 0.03;
-      cameraGroupRef.current.rotation.x += (targetY * 0.1 - cameraGroupRef.current.rotation.x) * 0.03;
+      cameraGroupRef.current.rotation.y = scrollVal * 0.5;
     }
   });
 
   return (
     <>
       {/* Ambient fill */}
-      <ambientLight intensity={0.15} color="#ffffff" />
+      <ambientLight intensity={0.25} color="#ffffff" />
       
       {/* Key light */}
       <directionalLight
         position={[5, 5, 5]}
-        intensity={0.4}
+        intensity={0.6}
         color="#00e676"
       />
       
       {/* Back rim light */}
       <pointLight
         position={[-8, 3, -8]}
-        intensity={2}
+        intensity={3}
         color="#004d40"
         distance={30}
       />
@@ -343,7 +382,7 @@ export default function Scene() {
       </group>
 
       {/* Fog for depth */}
-      <fog attach="fog" args={['#050a15', 8, 25]} />
+      <fog attach="fog" args={['#050a15', 5, 20]} />
     </>
   );
 }
