@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import LogoIcon from './LogoIcon';
 
-export default function Navbar() {
+export default function Navbar({ theme, setTheme }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -41,13 +42,25 @@ export default function Navbar() {
           <motion.div
             whileHover={{ scale: 1.02 }}
             style={{
-              fontSize: '1.4rem',
-              fontWeight: 900,
-              fontFamily: 'var(--font-display)',
-              letterSpacing: '0.15em',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.75rem',
+              cursor: 'pointer'
             }}
           >
-            <span className="gradient-text-hero">WILLOWOOD</span>
+            <LogoIcon size={32} theme={scrolled || theme === 'light' ? 'light' : 'dark'} />
+            <span 
+              className={scrolled || theme === 'light' ? 'gradient-text' : 'gradient-text-hero'}
+              style={{
+                fontSize: '1.35rem',
+                fontWeight: 900,
+                fontFamily: 'var(--font-display)',
+                letterSpacing: '0.15em',
+                lineHeight: 1
+              }}
+            >
+              WILLOWOOD
+            </span>
           </motion.div>
 
           {/* Desktop links */}
@@ -58,7 +71,7 @@ export default function Navbar() {
                   key={link}
                   href={`#${link.toLowerCase().replace(' ', '')}`}
                   style={{
-                    color: navTextColor,
+                    color: scrolled || theme === 'light' ? 'var(--color-text)' : navTextColor,
                     textDecoration: 'none',
                     fontSize: '0.9rem',
                     fontWeight: 600,
@@ -73,7 +86,7 @@ export default function Navbar() {
                     if (underline) underline.style.transform = 'translateX(-50%) scaleX(1)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.color = navTextColor;
+                    e.currentTarget.style.color = scrolled || theme === 'light' ? 'var(--color-text)' : navTextColor;
                     const underline = e.currentTarget.querySelector('.nav-underline');
                     if (underline) underline.style.transform = 'translateX(-50%) scaleX(0)';
                   }}
@@ -109,12 +122,34 @@ export default function Navbar() {
               Partner With Us
             </button>
 
+            {/* Desktop Theme Switcher */}
+            <button
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              data-cursor="click"
+              className="navbar-btn"
+              aria-label="Toggle theme"
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: scrolled || theme === 'light' ? 'var(--color-text)' : '#ffffff',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '0.5rem',
+                borderRadius: '50%',
+                transition: 'all 0.3s',
+              }}
+            >
+              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+
             <div
               className="mobile-menu-icon"
               onClick={() => setIsOpen(!isOpen)}
               style={{
                 cursor: 'pointer',
-                color: '#ffffff',
+                color: scrolled || theme === 'light' ? 'var(--color-text)' : '#ffffff',
                 transition: 'color 0.3s',
                 zIndex: 101,
               }}
@@ -137,7 +172,7 @@ export default function Navbar() {
               position: 'fixed',
               top: 0, left: 0,
               width: '100%',
-              background: 'rgba(5, 10, 21, 0.98)',
+              background: theme === 'dark' ? 'rgba(5, 10, 21, 0.98)' : 'rgba(255, 255, 255, 0.98)',
               backdropFilter: 'blur(20px)',
               WebkitBackdropFilter: 'blur(20px)',
               padding: '6rem 2rem 2rem',
@@ -158,7 +193,7 @@ export default function Navbar() {
               transform: 'translate(-50%, -50%)',
               fontSize: '12vw',
               fontWeight: 900,
-              color: 'rgba(255, 255, 255, 0.015)',
+              color: theme === 'dark' ? 'rgba(255, 255, 255, 0.015)' : 'rgba(0, 0, 0, 0.015)',
               fontFamily: 'var(--font-display)',
               letterSpacing: '0.2em',
               userSelect: 'none',
@@ -177,7 +212,7 @@ export default function Navbar() {
                 exit={{ opacity: 0, y: 20 }}
                 transition={{ delay: idx * 0.08, duration: 0.4 }}
                 style={{
-                  color: 'rgba(255, 255, 255, 0.75)',
+                  color: theme === 'dark' ? 'rgba(255, 255, 255, 0.75)' : 'rgba(15, 23, 42, 0.75)',
                   textDecoration: 'none',
                   fontSize: '1.75rem',
                   fontWeight: 800,
@@ -185,24 +220,41 @@ export default function Navbar() {
                   letterSpacing: '0.05em',
                   transition: 'color 0.3s',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = '#00e676'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255, 255, 255, 0.75)'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--color-primary)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = theme === 'dark' ? 'rgba(255, 255, 255, 0.75)' : 'rgba(15, 23, 42, 0.75)'; }}
               >
                 {link}
               </motion.a>
             ))}
             
-            <motion.button
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ delay: 0.4 }}
-              onClick={() => setIsOpen(false)}
-              className="btn-primary"
-              style={{ padding: '1rem 2.5rem', marginTop: '2rem' }}
-            >
-              Partner With Us
-            </motion.button>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '100%', maxWidth: '280px', marginTop: '2rem' }}>
+              <motion.button
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ delay: 0.4 }}
+                onClick={() => setIsOpen(false)}
+                className="btn-primary"
+                style={{ width: '100%', justifyContent: 'center' }}
+              >
+                Partner With Us
+              </motion.button>
+              
+              <motion.button
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ delay: 0.48 }}
+                onClick={() => {
+                  setTheme(theme === 'dark' ? 'light' : 'dark');
+                  setIsOpen(false);
+                }}
+                className="btn-outline"
+                style={{ width: '100%', justifyContent: 'center', display: 'flex', gap: '0.5rem', alignItems: 'center' }}
+              >
+                {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />} Switch Theme
+              </motion.button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

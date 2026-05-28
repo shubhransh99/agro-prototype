@@ -5,7 +5,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 
 // 3D floating geometry for background (light theme optimized)
-function FloatingGeometry() {
+function FloatingGeometry({ theme }) {
   const group1 = useRef();
   const group2 = useRef();
   const group3 = useRef();
@@ -74,7 +74,7 @@ function FloatingGeometry() {
         />
       </mesh>
 
-      <fog attach="fog" args={['#030712', 5, 20]} />
+      <fog attach="fog" args={[theme === 'dark' ? '#030712' : '#f8fafc', 5, 20]} />
     </>
   );
 }
@@ -128,11 +128,11 @@ const cardVariants = [
   { initial: { opacity: 0, x: 30 } },
 ];
 
-export default function ScrollSection() {
+export default function ScrollSection({ theme }) {
   return (
     <section style={{
       padding: '7rem 2rem',
-      background: 'linear-gradient(180deg, #050a15 0%, #030712 100%)',
+      background: theme === 'dark' ? 'linear-gradient(180deg, #050a15 0%, #030712 100%)' : 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
       position: 'relative',
       overflow: 'hidden',
     }}>
@@ -147,7 +147,7 @@ export default function ScrollSection() {
       }}>
         <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
           <Suspense fallback={null}>
-            <FloatingGeometry />
+            <FloatingGeometry theme={theme} />
           </Suspense>
         </Canvas>
       </div>

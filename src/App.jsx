@@ -17,7 +17,13 @@ import Scene from './components/Scene';
 
 function App() {
   const [loading, setLoading] = useState(true);
+  const [theme, setTheme] = useState('dark');
   const { scrollYProgress } = useScroll();
+
+  // Sync theme attribute to HTML tag
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   // Lock scroll while loading
   useEffect(() => {
@@ -43,11 +49,12 @@ function App() {
           height: '100vh',
           zIndex: 0,
           pointerEvents: 'none',
-          background: '#050a15'
+          background: theme === 'dark' ? '#050a15' : '#ffffff',
+          transition: 'background-color 0.4s ease'
         }}>
           <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>
             <Suspense fallback={null}>
-              <Scene scrollProgress={scrollYProgress} />
+              <Scene theme={theme} scrollProgress={scrollYProgress} />
             </Suspense>
           </Canvas>
         </div>
@@ -61,16 +68,16 @@ function App() {
         zIndex: 5,
         pointerEvents: 'auto'
       }}>
-        <Navbar />
-        <Hero />
-        <StatsSection />
-        <AboutSection />
-        <ProductsSection />
-        <InnovationSection />
-        <SustainabilitySection />
-        <CinematicDivider />
-        <ScrollSection />
-        <Footer />
+        <Navbar theme={theme} setTheme={setTheme} />
+        <Hero theme={theme} />
+        <StatsSection theme={theme} />
+        <AboutSection theme={theme} />
+        <ProductsSection theme={theme} />
+        <InnovationSection theme={theme} />
+        <SustainabilitySection theme={theme} />
+        <CinematicDivider theme={theme} />
+        <ScrollSection theme={theme} />
+        <Footer theme={theme} />
       </div>
     </>
   );

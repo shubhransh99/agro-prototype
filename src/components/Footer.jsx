@@ -1,4 +1,5 @@
 import React from 'react';
+import LogoIcon from './LogoIcon';
 
 const footerLinks = {
   'Company': ['About Us', 'Leadership', 'Careers', 'CSR Initiatives', 'Contact'],
@@ -17,11 +18,9 @@ export default function Footer() {
           
           {/* Brand Column */}
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-              <div style={{ width: '32px', height: '32px', borderRadius: '6px', background: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <span style={{ color: '#fff', fontWeight: 800, fontSize: '1rem', fontFamily: 'var(--font-display)' }}>W</span>
-              </div>
-              <span style={{ fontSize: '1.15rem', fontWeight: 700, fontFamily: 'var(--font-display)' }}>Willowood</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
+              <LogoIcon size={32} theme="dark" />
+              <span style={{ fontSize: '1.25rem', fontWeight: 800, fontFamily: 'var(--font-display)', letterSpacing: '0.05em' }}>Willowood</span>
             </div>
             <p style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.7, maxWidth: '280px' }}>
               One of India's leading agrochemical companies, committed to empowering farmers 

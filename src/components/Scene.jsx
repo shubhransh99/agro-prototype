@@ -291,7 +291,7 @@ function FloatingRing({ position, color = '#00e676', size = 2, speed = 0.3 }) {
    MAIN SCENE — Compose everything together
    ================================================================ */
 
-export default function Scene({ scrollProgress }) {
+export default function Scene({ theme, scrollProgress }) {
   const cameraGroupRef = useRef();
 
   useFrame((state) => {
@@ -346,7 +346,7 @@ export default function Scene({ scrollProgress }) {
   return (
     <>
       {/* Ambient fill */}
-      <ambientLight intensity={0.25} color="#ffffff" />
+      <ambientLight intensity={theme === 'dark' ? 0.25 : 0.85} color="#ffffff" />
       
       {/* Key light */}
       <directionalLight
@@ -358,7 +358,7 @@ export default function Scene({ scrollProgress }) {
       {/* Back rim light */}
       <pointLight
         position={[-8, 3, -8]}
-        intensity={3}
+        intensity={theme === 'dark' ? 3 : 1.5}
         color="#004d40"
         distance={30}
       />
@@ -382,7 +382,7 @@ export default function Scene({ scrollProgress }) {
       </group>
 
       {/* Fog for depth */}
-      <fog attach="fog" args={['#050a15', 5, 20]} />
+      <fog attach="fog" args={[theme === 'dark' ? '#050a15' : '#ffffff', 5, 20]} />
     </>
   );
 }

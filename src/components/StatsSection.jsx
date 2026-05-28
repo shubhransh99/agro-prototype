@@ -32,13 +32,24 @@ const stats = [
   { value: 40, suffix: '+', label: 'Years of Legacy', desc: 'Providing science-driven crop protection' },
 ];
 
-export default function StatsSection() {
+export default function StatsSection({ theme }) {
+  const overlayBorder = theme === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.06)';
+  
+  const cardBg = theme === 'dark' ? 'rgba(255, 255, 255, 0.02)' : 'rgba(255, 255, 255, 0.7)';
+  const cardBorder = theme === 'dark' ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.06)';
+  const hoverBg = theme === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(255, 255, 255, 0.95)';
+  const hoverBorder = theme === 'dark' ? 'rgba(0, 230, 118, 0.35)' : 'rgba(0, 134, 78, 0.25)';
+  const cardShadow = theme === 'dark' ? 'none' : '0 10px 30px rgba(0,0,0,0.02)';
+  const hoverShadow = theme === 'dark' ? '0 20px 40px rgba(0, 230, 118, 0.08)' : '0 20px 40px rgba(0, 134, 78, 0.05)';
+
   return (
     <section 
       id="stats" 
       className="section" 
       style={{ 
-        background: 'linear-gradient(180deg, #050a15 0%, rgba(5,10,21,0.6) 100%)', 
+        background: theme === 'dark'
+          ? 'linear-gradient(180deg, #050a15 0%, rgba(5,10,21,0.6) 100%)'
+          : 'linear-gradient(180deg, #ffffff 0%, rgba(248,250,252,0.6) 100%)', 
         padding: '6rem 2rem', 
         position: 'relative' 
       }}
@@ -50,7 +61,7 @@ export default function StatsSection() {
         left: '8%',
         right: '8%',
         height: '1px',
-        background: 'rgba(255, 255, 255, 0.05)'
+        background: overlayBorder
       }} />
 
       <div className="container">
@@ -71,26 +82,27 @@ export default function StatsSection() {
               transition={{ duration: 0.8, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               data-cursor="grow"
               style={{
-                background: 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid rgba(255, 255, 255, 0.04)',
+                background: cardBg,
+                border: `1px solid ${cardBorder}`,
                 borderRadius: '24px',
                 padding: '2.5rem 1.75rem',
                 textAlign: 'center',
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)',
+                boxShadow: cardShadow,
                 transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(0, 230, 118, 0.35)';
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
+                e.currentTarget.style.borderColor = hoverBorder;
+                e.currentTarget.style.background = hoverBg;
                 e.currentTarget.style.transform = 'translateY(-8px)';
-                e.currentTarget.style.boxShadow = '0 20px 40px rgba(0, 230, 118, 0.08)';
+                e.currentTarget.style.boxShadow = hoverShadow;
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.04)';
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)';
+                e.currentTarget.style.borderColor = cardBorder;
+                e.currentTarget.style.background = cardBg;
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = 'none';
+                e.currentTarget.style.boxShadow = cardShadow;
               }}
             >
               {/* Ticker / Animated number */}

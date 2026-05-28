@@ -2,9 +2,22 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Leaf, Droplets, Sun } from 'lucide-react';
 
-export default function SustainabilitySection() {
+export default function SustainabilitySection({ theme }) {
+  const containerBg = theme === 'dark'
+    ? 'linear-gradient(180deg, #050a15 0%, #051610 100%)'
+    : 'linear-gradient(180deg, #ffffff 0%, #eaf5eb 100%)';
+
+  const cardBg = theme === 'dark' ? 'rgba(255, 255, 255, 0.02)' : 'rgba(255, 255, 255, 0.75)';
+  const cardBorder = theme === 'dark' ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 134, 78, 0.1)';
+  const hoverBg = theme === 'dark' ? 'rgba(255, 255, 255, 0.04)' : 'rgba(255, 255, 255, 0.95)';
+  const hoverBorder = theme === 'dark' ? 'rgba(0, 230, 118, 0.3)' : 'rgba(0, 134, 78, 0.3)';
+  const hoverShadow = (glow) => theme === 'dark' ? `0 20px 40px -5px ${glow}` : `0 20px 40px -10px ${glow}`;
+  
+  const metricBorder = theme === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)';
+  const iconBorder = theme === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.04)';
+
   return (
-    <section id="sustainability" className="section" style={{ background: 'linear-gradient(180deg, #050a15 0%, #051610 100%)' }}>
+    <section id="sustainability" className="section" style={{ background: containerBg }}>
       <div className="container">
         
         {/* Header */}
@@ -61,10 +74,10 @@ export default function SustainabilitySection() {
               transition={{ duration: 0.8, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
               data-cursor="view"
               style={{
-                background: 'rgba(255, 255, 255, 0.02)',
+                background: cardBg,
                 borderRadius: '24px',
                 padding: '3rem 2.25rem',
-                border: '1px solid rgba(255, 255, 255, 0.04)',
+                border: `1px solid ${cardBorder}`,
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)',
                 transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -72,15 +85,15 @@ export default function SustainabilitySection() {
                 overflow: 'hidden'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(0, 230, 118, 0.3)';
+                e.currentTarget.style.borderColor = hoverBorder;
                 e.currentTarget.style.transform = 'translateY(-6px)';
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.04)';
-                e.currentTarget.style.boxShadow = `0 20px 40px -5px ${item.glow}`;
+                e.currentTarget.style.background = hoverBg;
+                e.currentTarget.style.boxShadow = hoverShadow(item.glow);
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.04)';
+                e.currentTarget.style.borderColor = cardBorder;
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)';
+                e.currentTarget.style.background = cardBg;
                 e.currentTarget.style.boxShadow = 'none';
               }}
             >
@@ -98,16 +111,16 @@ export default function SustainabilitySection() {
               {/* Icon */}
               <div style={{
                 width: '54px', height: '54px', borderRadius: '12px',
-                background: 'rgba(255, 255, 255, 0.03)', color: 'var(--color-primary)',
+                background: theme === 'dark' ? 'rgba(255, 255, 255, 0.03)' : 'rgba(0, 0, 0, 0.02)', color: 'var(--color-primary)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 marginBottom: '1.75rem',
-                border: '1px solid rgba(255, 255, 255, 0.05)'
+                border: `1px solid ${iconBorder}`
               }}>
                 {item.icon}
               </div>
 
               {/* Card Title */}
-              <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '0.75rem', color: '#ffffff', fontFamily: 'var(--font-display)' }}>
+              <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '0.75rem', color: 'var(--color-text)', fontFamily: 'var(--font-display)' }}>
                 {item.title}
               </h3>
               
@@ -117,7 +130,7 @@ export default function SustainabilitySection() {
               </p>
 
               {/* Metric block */}
-              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.05)', paddingTop: '1.25rem', position: 'relative', zIndex: 1 }}>
+              <div style={{ borderTop: `1px solid ${metricBorder}`, paddingTop: '1.25rem', position: 'relative', zIndex: 1 }}>
                 <span className="gradient-text" style={{ fontSize: '2.2rem', fontWeight: 900, fontFamily: 'var(--font-display)' }}>
                   {item.metric}
                 </span>

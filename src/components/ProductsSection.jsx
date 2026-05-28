@@ -10,9 +10,15 @@ const categories = [
   { name: 'PGR', icon: <TestTube size={26} />, desc: 'Plant growth regulators that optimize crop architecture and yield.', color: '#8b5cf6' },
 ];
 
-export default function ProductsSection() {
+export default function ProductsSection({ theme }) {
+  const cardBg = theme === 'dark' ? 'rgba(255, 255, 255, 0.02)' : 'rgba(255, 255, 255, 0.7)';
+  const cardBorder = theme === 'dark' ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.06)';
+  const hoverBg = theme === 'dark' ? 'rgba(255, 255, 255, 0.04)' : 'rgba(255, 255, 255, 0.95)';
+  const cardShadow = theme === 'dark' ? 'none' : '0 10px 30px rgba(0, 0, 0, 0.02)';
+  const hoverShadow = (color) => theme === 'dark' ? `0 15px 35px -5px ${color}20` : `0 15px 35px -5px ${color}15`;
+
   return (
-    <section id="products" className="section section-alt" style={{ background: '#050a15' }}>
+    <section id="products" className="section section-alt" style={{ background: theme === 'dark' ? '#050a15' : '#ffffff' }}>
       <div className="container">
         
         {/* Header */}
@@ -64,10 +70,11 @@ export default function ProductsSection() {
               transition={{ duration: 0.8, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               data-cursor="view"
               style={{
-                background: 'rgba(255, 255, 255, 0.02)',
+                background: cardBg,
                 borderRadius: '20px',
                 padding: '2.5rem 1.75rem',
-                border: '1px solid rgba(255, 255, 255, 0.04)',
+                border: `1px solid ${cardBorder}`,
+                boxShadow: cardShadow,
                 cursor: 'pointer',
                 transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                 position: 'relative',
@@ -76,16 +83,16 @@ export default function ProductsSection() {
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-6px)';
                 e.currentTarget.style.borderColor = cat.color;
-                e.currentTarget.style.boxShadow = `0 15px 35px -5px ${cat.color}20`;
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.04)';
+                e.currentTarget.style.boxShadow = hoverShadow(cat.color);
+                e.currentTarget.style.background = hoverBg;
                 const iconBox = e.currentTarget.querySelector('.icon-box');
                 if (iconBox) iconBox.style.transform = 'scale(1.1)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.04)';
-                e.currentTarget.style.boxShadow = 'none';
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)';
+                e.currentTarget.style.borderColor = cardBorder;
+                e.currentTarget.style.boxShadow = cardShadow;
+                e.currentTarget.style.background = cardBg;
                 const iconBox = e.currentTarget.querySelector('.icon-box');
                 if (iconBox) iconBox.style.transform = 'scale(1)';
               }}
@@ -108,7 +115,7 @@ export default function ProductsSection() {
                 className="icon-box"
                 style={{
                   width: '52px', height: '52px', borderRadius: '12px',
-                  background: `${cat.color}15`, color: cat.color,
+                  background: theme === 'dark' ? `${cat.color}15` : `${cat.color}08`, color: cat.color,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   marginBottom: '1.5rem',
                   zIndex: 1,
@@ -118,7 +125,7 @@ export default function ProductsSection() {
               >
                 {cat.icon}
               </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '0.75rem', color: '#ffffff', zIndex: 1, position: 'relative', fontFamily: 'var(--font-display)' }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '0.75rem', color: 'var(--color-text)', zIndex: 1, position: 'relative', fontFamily: 'var(--font-display)' }}>
                 {cat.name}
               </h3>
               <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', lineHeight: 1.6, zIndex: 1, position: 'relative' }}>

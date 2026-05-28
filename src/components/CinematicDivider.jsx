@@ -116,7 +116,7 @@ function OrbitingParticles({ count = 150 }) {
   );
 }
 
-export default function CinematicDivider() {
+export default function CinematicDivider({ theme }) {
   const words = ['Science.', 'Nature.', 'Growth.'];
 
   return (
@@ -125,7 +125,9 @@ export default function CinematicDivider() {
       height: '60vh',
       minHeight: '400px',
       overflow: 'hidden',
-      background: 'linear-gradient(to bottom, #050a15 0%, rgba(0, 230, 118, 0.04) 50%, #050a15 100%)',
+      background: theme === 'dark'
+        ? 'linear-gradient(to bottom, #050a15 0%, rgba(0, 230, 118, 0.04) 50%, #050a15 100%)'
+        : 'linear-gradient(to bottom, #ffffff 0%, rgba(0, 134, 78, 0.04) 50%, #ffffff 100%)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -140,12 +142,12 @@ export default function CinematicDivider() {
       }}>
         <Canvas camera={{ position: [0, 0, 6], fov: 50 }}>
           <Suspense fallback={null}>
-            <ambientLight intensity={0.5} />
+            <ambientLight intensity={theme === 'dark' ? 0.5 : 0.85} />
             <pointLight position={[5, 5, 5]} intensity={1.5} color="#00a859" />
             <pointLight position={[-5, -3, 3]} intensity={1.0} color="#00864e" />
             <MorphingBlob />
             <OrbitingParticles />
-            <fog attach="fog" args={['#050a15', 4, 12]} />
+            <fog attach="fog" args={[theme === 'dark' ? '#050a15' : '#ffffff', 4, 12]} />
           </Suspense>
         </Canvas>
       </div>
@@ -156,10 +158,15 @@ export default function CinematicDivider() {
         top: 0, left: 0,
         width: '100%', height: '100%',
         zIndex: 2,
-        background: `
-          linear-gradient(to bottom, #050a15, transparent 20%, transparent 80%, #050a15),
-          radial-gradient(ellipse at center, transparent 30%, #050a15 90%)
-        `,
+        background: theme === 'dark'
+          ? `
+            linear-gradient(to bottom, #050a15, transparent 20%, transparent 80%, #050a15),
+            radial-gradient(ellipse at center, transparent 30%, #050a15 90%)
+          `
+          : `
+            linear-gradient(to bottom, #ffffff, transparent 20%, transparent 80%, #ffffff),
+            radial-gradient(ellipse at center, transparent 30%, #ffffff 90%)
+          `,
         pointerEvents: 'none',
       }} />
 
