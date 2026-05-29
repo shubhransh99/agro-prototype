@@ -14,7 +14,7 @@ export default function Footer() {
       <div className="container">
         
         {/* Top Row */}
-        <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.5fr repeat(4, 1fr)', gap: '3rem', marginBottom: '3rem' }}>
+        <div className="footer-grid">
           
           {/* Brand Column */}
           <div>

@@ -45,7 +45,7 @@ function App() {
           position: 'fixed',
           top: 0,
           left: 0,
-          width: '100vw',
+          width: '100%',
           height: '100vh',
           zIndex: 0,
           pointerEvents: 'none',
@@ -66,7 +66,9 @@ function App() {
         transition: 'opacity 0.8s ease',
         position: 'relative',
         zIndex: 5,
-        pointerEvents: 'auto'
+        pointerEvents: 'auto',
+        width: '100%',
+        overflowX: 'hidden'
       }}>
         <Navbar theme={theme} setTheme={setTheme} />
         <Hero theme={theme} />

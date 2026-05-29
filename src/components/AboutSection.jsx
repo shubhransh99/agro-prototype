@@ -50,7 +50,7 @@ export default function AboutSection() {
                 alt="Indian farmer in field" 
                 style={{ 
                   width: '100%', 
-                  height: '480px', 
+                  height: 'var(--about-img-height, 480px)', 
                   objectFit: 'cover', 
                   display: 'block',
                   y: yParallax 

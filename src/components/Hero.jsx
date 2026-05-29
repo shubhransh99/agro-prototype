@@ -58,20 +58,20 @@ export default function Hero({ theme }) {
       ref={ref} 
       className="hero-section"
       style={{ 
-        height: '160vh', 
+        height: 'var(--hero-section-height, 160vh)', 
         width: '100%', 
         position: 'relative', 
       }}
     >
       <div style={{
-        position: 'sticky',
+        position: 'var(--hero-sticky-pos, sticky)',
         top: 0,
-        height: '100vh',
+        height: 'var(--hero-sticky-height, 100vh)',
         width: '100%',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'center'
+        justifyContent: 'var(--hero-sticky-justify, center)'
       }}>
         {/* Cinematic Crop background image blending with 3D canvas */}
         <motion.div
@@ -139,7 +139,7 @@ export default function Hero({ theme }) {
             <motion.h1
               className="hero-title"
               style={{
-                fontSize: 'clamp(3rem, 7vw, 5.2rem)', 
+                fontSize: 'clamp(2.2rem, 7vw, 5.2rem)', 
                 fontWeight: 900, 
                 lineHeight: 1.05, 
                 marginBottom: '1.5rem',

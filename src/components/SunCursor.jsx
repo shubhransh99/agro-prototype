@@ -5,6 +5,7 @@ export default function SunCursor() {
   const [isVisible, setIsVisible] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [cursorText, setCursorText] = useState('');
+  const [isMobile, setIsMobile] = useState(false);
   
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
@@ -14,8 +15,22 @@ export default function SunCursor() {
   const trailY = useSpring(cursorY, { stiffness: 120, damping: 24 });
 
   useEffect(() => {
-    // Hide default cursor on load
-    document.body.style.cursor = 'none';
+    const checkMobile = () => {
+      const mobile = window.innerWidth <= 1024;
+      setIsMobile(mobile);
+      if (mobile) {
+        document.body.style.cursor = 'unset';
+      } else {
+        document.body.style.cursor = 'none';
+      }
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  useEffect(() => {
+    if (isMobile) return;
 
     const updateMousePosition = (e) => {
       cursorX.set(e.clientX);
@@ -56,13 +71,13 @@ export default function SunCursor() {
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('mouseenter', handleMouseEnter);
     };
-  }, [isVisible, cursorX, cursorY]);
+  }, [isVisible, cursorX, cursorY, isMobile]);
 
   // Adjust cursor sizes based on hovering state
   const size = isHovering ? (cursorText ? 80 : 54) : 10;
   const trailSize = isHovering ? (cursorText ? 90 : 64) : 40;
 
-  if (typeof window === 'undefined') return null;
+  if (typeof window === 'undefined' || isMobile) return null;
 
   return (
     <>
